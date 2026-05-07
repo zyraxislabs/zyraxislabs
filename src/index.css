@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Zyraxis Labs — Dark obsidian + electric neon-blue forge */
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 222 40% 3%;          /* obsidian #05060A */
+    --foreground: 200 60% 96%;         /* ice white */
+
+    --card: 222 30% 6%;                /* gunmetal */
+    --card-foreground: 200 60% 96%;
+
+    --popover: 222 30% 6%;
+    --popover-foreground: 200 60% 96%;
+
+    /* Electric neon blue */
+    --primary: 198 100% 62%;           /* #3FB8FF */
+    --primary-foreground: 222 40% 3%;
+    --primary-glow: 190 100% 55%;      /* cyan glow */
+
+    --secondary: 220 25% 12%;
+    --secondary-foreground: 200 60% 96%;
+
+    --muted: 220 20% 10%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 198 100% 62%;
+    --accent-foreground: 222 40% 3%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 25% 14%;             /* steel border */
+    --input: 218 25% 14%;
+    --ring: 198 100% 62%;
+
+    --radius: 0;
+
+    /* Brand specifics */
+    --steel: 218 15% 22%;
+    --steel-light: 215 20% 38%;
+    --neon: 198 100% 62%;
+    --neon-soft: 198 100% 62% / 0.35;
+
+    --gradient-neon: linear-gradient(135deg, hsl(198 100% 62%), hsl(190 100% 55%));
+    --gradient-steel: linear-gradient(180deg, hsl(220 18% 14%), hsl(222 30% 6%));
+    --gradient-hero: radial-gradient(ellipse at 70% 30%, hsl(198 100% 22% / 0.55) 0%, transparent 55%),
+                     radial-gradient(ellipse at 20% 80%, hsl(220 60% 14% / 0.6) 0%, transparent 60%),
+                     hsl(222 40% 3%);
+
+    --shadow-neon: 0 0 24px hsl(198 100% 62% / 0.55), 0 0 60px hsl(198 100% 62% / 0.25);
+    --shadow-neon-strong: 0 0 36px hsl(198 100% 62% / 0.85), 0 0 90px hsl(198 100% 62% / 0.4);
+    --shadow-card: 0 20px 60px -20px hsl(222 80% 2% / 0.9);
+
+    --font-display: 'Orbitron', 'Rajdhani', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  .dark {
+    /* same theme — site is dark by default */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    background-image:
+      linear-gradient(hsl(198 100% 62% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(198 100% 62% / 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.5);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  /* Angular chamfered corners */
+  .clip-chamfer {
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .clip-chamfer-sm {
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .clip-blade {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+  }
+
+  /* Neon */
+  .text-neon {
+    color: hsl(var(--neon));
+    text-shadow: 0 0 12px hsl(var(--neon) / 0.7);
+  }
+  .text-gradient-neon {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-neon {
+    border-color: hsl(var(--neon));
+    box-shadow: var(--shadow-neon);
+  }
+  .glow-neon { box-shadow: var(--shadow-neon); }
+  .glow-neon-strong { box-shadow: var(--shadow-neon-strong); }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(198 100% 62% / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(198 100% 62% / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-steel {
+    background: var(--gradient-steel);
+  }
+
+  .scanline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, hsl(0 0% 100% / 0.015) 3px 4px);
+    pointer-events: none;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hairline gradient border via mask */
+  .hairline {
+    position: relative;
+  }
+  .hairline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--neon) / 0.8), transparent 40%, transparent 60%, hsl(var(--neon) / 0.4));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-neon {
+    0%, 100% { box-shadow: 0 0 14px hsl(var(--neon) / 0.6), 0 0 40px hsl(var(--neon) / 0.25); }
+    50%      { box-shadow: 0 0 28px hsl(var(--neon) / 0.95), 0 0 80px hsl(var(--neon) / 0.55); }
+  }
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    0%   { transform: translateX(-120%); }
+    100% { transform: translateX(220%); }
+  }
+  @keyframes grid-drift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 64px 64px; }
+  }
+  @keyframes eye-pulse {
+    0%, 100% { filter: drop-shadow(0 0 8px hsl(var(--neon) / 0.6)) brightness(1); }
+    50%      { filter: drop-shadow(0 0 24px hsl(var(--neon) / 1)) brightness(1.15); }
+  }
+
+  .animate-pulse-neon { animation: pulse-neon 2.4s ease-in-out infinite; }
+  .animate-float { animation: float-y 6s ease-in-out infinite; }
+  .animate-grid-drift { animation: grid-drift 14s linear infinite; }
+  .animate-eye { animation: eye-pulse 3.2s ease-in-out infinite; }
+}
