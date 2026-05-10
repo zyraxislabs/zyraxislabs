@@ -117,7 +117,7 @@ const Index = () => {
           <div className="lg:col-span-7 reveal">
             <p className="text-lg text-muted-foreground leading-relaxed">
               Zyraxis Labs is a next-generation tech solutions company where creativity meets intelligent engineering.
-              We forge digital products with the precision of an architect and the imagination of an artist —
+              We forge digital products with the precision of an architect and the imagination of an artist
               built for performance, designed for impact.
             </p>
             <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-6">

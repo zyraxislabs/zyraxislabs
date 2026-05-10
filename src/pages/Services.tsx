@@ -28,7 +28,7 @@ const Services = () => {
           <SectionHeading
             eyebrow="Services"
             title="Disciplines of the forge."
-            subtitle="From a single line of code to a complete digital ecosystem — every craft we offer is engineered to a premium standard."
+            subtitle="From a single line of code to a complete digital ecosystem every craft we offer is engineered to a premium standard."
           />
         </div>
       </section>
